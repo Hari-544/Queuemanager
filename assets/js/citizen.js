@@ -80,6 +80,7 @@
     showModeBadge();
     syncDateHint();
     renderAll();
+    renderRequiredDocuments();
   }
 
   function bindLang() {
@@ -146,6 +147,22 @@
       var stillThere = list.some(function (s) { return s.id === prev; });
       if (stillThere) { els.service.value = prev; }
     }
+    renderRequiredDocuments();
+  }
+
+  function documentsMarkup(serviceId) {
+    var items = (CFG.REQUIRED_DOCUMENTS && CFG.REQUIRED_DOCUMENTS[serviceId]) || [];
+    if (!items.length) { return '<li>' + U.esc(I.t('docs_none', lang)) + '</li>'; }
+    return items.map(function (item) {
+      return '<li>' + U.esc(item[lang] || item.en) + '</li>';
+    }).join('');
+  }
+
+  function renderRequiredDocuments() {
+    var els = formEls();
+    var list = U.byId('service-document-list');
+    if (!list) { return; }
+    list.innerHTML = documentsMarkup(els.service.value);
   }
 
   function slotUsage(officeId, date) {
@@ -410,7 +427,7 @@
       renderSlots();
       clearErrors();
     });
-    els.service.addEventListener('change', clearErrors);
+    els.service.addEventListener('change', function () { clearErrors(); renderRequiredDocuments(); });
     els.date.addEventListener('change', function () {
       selectedSlot = null;
       renderSlots();
