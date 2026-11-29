@@ -49,6 +49,8 @@ module.exports = async function (ctx) {
   }
 
   const indexIds = htmlIds(indexHtml);
+  assert(indexHtml.indexOf('id="required-documents-list"') !== -1, 'citizen page must provide the required-documents list');
+  assert(citizenSrc.indexOf('function renderRequiredDocuments') !== -1, 'citizen script must render service document guidance');
   const staffIds = htmlIds(staffHtml);
   const displayIds = htmlIds(displayHtml);
   const reportsIds = htmlIds(reportsHtml);
@@ -127,6 +129,18 @@ module.exports = async function (ctx) {
       fn() {
         const missing = CFG.STATUSES.filter(function (s) { return !dict.has('st_' + s); });
         assert.equal(missing.length, 0, 'missing: ' + missing.join(', '));
+      }
+    },
+    {
+      name: 'every configured service has a bilingual required-documents checklist',
+      fn() {
+        const missing = CFG.SERVICES.filter(function (service) {
+          const items = CFG.REQUIRED_DOCUMENTS[service.id];
+          return !Array.isArray(items) || !items.length || items.some(function (item) {
+            return !item.en || !item.te;
+          });
+        }).map(function (service) { return service.id; });
+        assert.equal(missing.length, 0, 'missing or incomplete checklists: ' + missing.join(', '));
       }
     }
   ]);
