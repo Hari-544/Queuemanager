@@ -343,6 +343,7 @@
       '<dt>' + U.esc(I.t('c_ahead', lang)) + '</dt><dd>' + U.esc(ahead) + '</dd>' +
       '<dt>' + U.esc(I.t('c_estwait', lang)) + '</dt><dd>' + U.esc(wait) + '</dd>' +
       '</dl>' +
+      '<div class="notice"><strong>' + U.esc(I.t('docs_heading', lang)) + '</strong><ul style="margin:8px 0;padding-left:22px">' + documentsMarkup(entry.serviceId) + '</ul><small>' + U.esc(I.t('docs_disclaimer', lang)) + '</small></div>' +
       '<p class="muted"><small>' + U.esc(I.t('c_ref_hint', lang)) + ' ' + U.esc(I.t('est_disclaimer', lang)) + '</small></p>' +
       '<div class="row">' +
       '<button type="button" class="btn btn-secondary" id="conf-new">' + U.esc(I.t('btn_new', lang)) + '</button>' +
