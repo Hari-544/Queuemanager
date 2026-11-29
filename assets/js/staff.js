@@ -274,6 +274,14 @@
     return buttons;
   }
 
+  function loadDemoData() {
+    if (serverMode || state.entries.length) { return; }
+    state = S.buildDemoState(new Date());
+    state.settings.lang = lang;
+    persist();
+    renderAll();
+  }
+
   function renderList() {
     var list = U.byId('queue-list');
     if (serverMode && !session) {
@@ -289,7 +297,7 @@
       var empty = '<div class="empty"><span class="empty-icon" aria-hidden="true">📭</span>' +
         '<h3>' + U.esc(I.t('empty_staff_title', lang)) + '</h3>' +
         '<p>' + U.esc(I.t('empty_staff_body', lang)) + '</p>';
-      if (!state.entries.length) {
+      if (!serverMode && !state.entries.length) {
         empty += '<button type="button" class="btn btn-primary btn-sm" id="empty-load-demo">' + U.esc(I.t('btn_load_demo', lang)) + '</button>';
       }
       list.innerHTML = empty + '</div>';
@@ -439,7 +447,7 @@
       searchTimer = window.setTimeout(function () { filters.q = v; refilter(); }, 200);
     });
     U.byId('flt-clear').addEventListener('click', function () {
-      filters = { officeId: 'all', serviceId: 'all', status: 'all', channel: 'all', date: U.todayISO(), q: '' };
+      filters = { officeId: 'all', serviceId: 'all', status: 'all', channel: 'all', date: '', q: '' };
       U.byId('flt-date').value = filters.date;
       U.byId('flt-search').value = '';
       syncFilterOptions(false);
@@ -727,7 +735,7 @@
     lang = I.isLang(state.settings.lang || I.getStoredLang());
     I.setStoredLang(lang);
     state.settings.lang = lang;
-    filters.date = U.todayISO();
+    filters.date = '';
 
     bindLang();
     I.applyStatic(lang);

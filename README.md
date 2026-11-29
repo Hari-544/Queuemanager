@@ -35,6 +35,7 @@ everyone sees the current status.
 ## Main features
 
 **Citizen page (`index.html`)**
+- Service-specific **required-document preparation checklists** displayed when selecting a service and again on the booking confirmation. English/Telugu guidance is illustrative only, requires no uploads, and must be confirmed with the relevant office.
 - Four demo office types with per-office services, hours, lunch breaks and
   weekly holidays (Sundays closed; municipal offices also closed Saturdays).
 - Appointment booking with date + time-slot picker, slot capacity limits

@@ -80,6 +80,7 @@
     showModeBadge();
     syncDateHint();
     renderAll();
+    renderRequiredDocuments();
   }
 
   function bindLang() {
@@ -146,6 +147,22 @@
       var stillThere = list.some(function (s) { return s.id === prev; });
       if (stillThere) { els.service.value = prev; }
     }
+    renderRequiredDocuments();
+  }
+
+  function documentsMarkup(serviceId) {
+    var items = (CFG.REQUIRED_DOCUMENTS && CFG.REQUIRED_DOCUMENTS[serviceId]) || [];
+    if (!items.length) { return '<li>' + U.esc(I.t('docs_none', lang)) + '</li>'; }
+    return items.map(function (item) {
+      return '<li>' + U.esc(item[lang] || item.en) + '</li>';
+    }).join('');
+  }
+
+  function renderRequiredDocuments() {
+    var els = formEls();
+    var list = U.byId('service-document-list');
+    if (!list) { return; }
+    list.innerHTML = documentsMarkup(els.service.value);
   }
 
   function slotUsage(officeId, date) {
@@ -326,6 +343,7 @@
       '<dt>' + U.esc(I.t('c_ahead', lang)) + '</dt><dd>' + U.esc(ahead) + '</dd>' +
       '<dt>' + U.esc(I.t('c_estwait', lang)) + '</dt><dd>' + U.esc(wait) + '</dd>' +
       '</dl>' +
+      '<div class="notice"><strong>' + U.esc(I.t('docs_heading', lang)) + '</strong><ul style="margin:8px 0;padding-left:22px">' + documentsMarkup(entry.serviceId) + '</ul><small>' + U.esc(I.t('docs_disclaimer', lang)) + '</small></div>' +
       '<p class="muted"><small>' + U.esc(I.t('c_ref_hint', lang)) + ' ' + U.esc(I.t('est_disclaimer', lang)) + '</small></p>' +
       '<div class="row">' +
       '<button type="button" class="btn btn-secondary" id="conf-new">' + U.esc(I.t('btn_new', lang)) + '</button>' +
@@ -350,7 +368,7 @@
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function mergeServerEntry(entry, pos) {
+  function mergeServerEntry(entry, pos, bookingName) {
     var publicEntry = Object.assign({}, entry || {});
     if (!publicEntry.id && publicEntry.reference) {
       publicEntry.id = 'public-' + publicEntry.reference;
@@ -365,6 +383,8 @@
     for (var i = 0; i < state.entries.length; i++) {
       if (state.entries[i].id === clean.id) { ix = i; break; }
     }
+    // Public responses intentionally omit personal information. Preserve only locally known names.
+    clean.name = typeof bookingName === 'string' ? bookingName.trim() : (ix !== -1 ? state.entries[ix].name : '');
     if (ix === -1) { state.entries.push(clean); } else { state.entries[ix] = clean; }
     if (pos && typeof pos.ahead === 'number') {
       posCache[clean.id] = { ahead: pos.ahead, est: pos.estMinutes || 0 };
@@ -380,7 +400,7 @@
       submitting = false;
       els.submit.disabled = false;
       els.submit.textContent = I.t('btn_get_token', lang);
-      var saved = mergeServerEntry(data.entry, data);
+      var saved = mergeServerEntry(data.entry, data, input.name);
       if (!saved) { return; }
       selectedSlot = null;
       els.form.reset();
@@ -410,7 +430,7 @@
       renderSlots();
       clearErrors();
     });
-    els.service.addEventListener('change', clearErrors);
+    els.service.addEventListener('change', function () { clearErrors(); renderRequiredDocuments(); });
     els.date.addEventListener('change', function () {
       selectedSlot = null;
       renderSlots();
