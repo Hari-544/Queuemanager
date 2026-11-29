@@ -83,6 +83,10 @@
     slot_full: { en: 'Full', te: 'నిండింది' },
     date_range_hint: { en: 'Bookings open from {min} to {max}.', te: 'బుకింగులు {min} నుండి {max} వరకు.' },
     closed_day_note: { en: 'This office is closed on the selected date. Pick another date.', te: 'ఎంచుకున్న తేదీన ఈ కార్యాలయం మూసి ఉంటుంది. మరో తేదీ ఎంచుకోండి.' },
+    req_docs_title: { en: 'Documents to bring', te: 'తీసుకురావాల్సిన పత్రాలు' },
+    req_docs_sub: { en: 'A service-specific checklist to help you prepare before visiting the counter.', te: 'కౌంటర్‌ను సందర్శించే ముందు సిద్ధం కావడానికి సేవకు సంబంధించిన పత్రాల జాబితా.' },
+    req_docs_note: { en: 'Guidance for this demonstration only. Requirements can vary by office, state and individual case. Confirm the latest list with the relevant office. Do not upload documents or enter ID numbers in this demo.', te: 'ఇది ఈ ప్రదర్శన కోసం మాత్రమే ఇచ్చిన సమాచారం. కార్యాలయం, రాష్ట్రం మరియు వ్యక్తిగత పరిస్థితిని బట్టి అవసరాలు మారవచ్చు. సంబంధిత కార్యాలయంలో తాజా జాబితాను నిర్ధారించుకోండి. ఈ డెమోలో పత్రాలను అప్‌లోడ్ చేయవద్దు లేదా ఐడి నంబర్లు నమోదు చేయవద్దు.' },
+    req_docs_empty: { en: 'Please ask the counter which documents are needed for this service.', te: 'ఈ సేవకు అవసరమైన పత్రాల గురించి కౌంటర్‌ను అడగండి.' },
     f_name: { en: 'Display name or alias', te: 'ప్రదర్శన పేరు లేదా మారుపేరు' },
     name_hint: {
       en: 'A first name or nickname is enough. Do NOT enter Aadhaar, phone numbers or ID numbers.',
