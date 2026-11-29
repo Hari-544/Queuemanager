@@ -48,6 +48,7 @@ everyone sees the current status.
 - “My tokens” list, token tracking by reference/token, and self-cancellation
   of waiting bookings.
 - Printable token slip from the confirmation screen.
+- Service-specific required-document checklist in English and Telugu, updated when the citizen changes the selected service. This is demonstration guidance, not an official or exhaustive document list; citizens should confirm requirements with the relevant office.
 - English / Telugu language switch for the whole interface.
 
 **Public display board (`display.html`)**
