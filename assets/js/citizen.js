@@ -368,7 +368,7 @@
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function mergeServerEntry(entry, pos) {
+  function mergeServerEntry(entry, pos, bookingName) {
     var publicEntry = Object.assign({}, entry || {});
     if (!publicEntry.id && publicEntry.reference) {
       publicEntry.id = 'public-' + publicEntry.reference;
@@ -383,6 +383,8 @@
     for (var i = 0; i < state.entries.length; i++) {
       if (state.entries[i].id === clean.id) { ix = i; break; }
     }
+    // Public responses intentionally omit personal information. Preserve only locally known names.
+    clean.name = typeof bookingName === 'string' ? bookingName.trim() : (ix !== -1 ? state.entries[ix].name : '');
     if (ix === -1) { state.entries.push(clean); } else { state.entries[ix] = clean; }
     if (pos && typeof pos.ahead === 'number') {
       posCache[clean.id] = { ahead: pos.ahead, est: pos.estMinutes || 0 };
@@ -398,7 +400,7 @@
       submitting = false;
       els.submit.disabled = false;
       els.submit.textContent = I.t('btn_get_token', lang);
-      var saved = mergeServerEntry(data.entry, data);
+      var saved = mergeServerEntry(data.entry, data, input.name);
       if (!saved) { return; }
       selectedSlot = null;
       els.form.reset();
