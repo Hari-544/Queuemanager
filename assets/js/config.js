@@ -130,6 +130,316 @@
     { id: 'oth-electricity', officeId: 'other', name: { en: 'Electricity service connection query', te: 'విద్యుత్ సర్వీస్ కనెక్షన్ విచారణ' }, minutes: 10, fee: { en: 'Demo fee: free', te: 'డెమో రుసుము: ఉచితం' } }
   ];
 
+  // Informational checklist only. Actual requirements vary by service and office.
+  var REQUIRED_DOCUMENTS = {
+  'meeseva-cert': [
+    {
+      'en': "Application or booking reference, if already available",
+      'te': "ఇప్పటికే ఉంటే దరఖాస్తు లేదా బుకింగ్ రిఫరెన్స్"
+    },
+    {
+      'en': "Details of the birth or death record (name, date and place)",
+      'te': "జనన లేదా మరణ రికార్డు వివరాలు (పేరు, తేదీ, స్థలం)"
+    },
+    {
+      'en': "Proof of relationship if requesting the record for another person",
+      'te': "మరొకరి రికార్డు కోరితే సంబంధానికి ఆధారం"
+    }
+  ],
+  'meeseva-income': [
+    {
+      'en': "Completed application form or application reference",
+      'te': "పూర్తి చేసిన దరఖాస్తు లేదా దరఖాస్తు రిఫరెన్స్"
+    },
+    {
+      'en': "Current residence proof, as accepted by the office",
+      'te': "కార్యాలయం ఆమోదించే ప్రస్తుత నివాస ధృవీకరణ"
+    },
+    {
+      'en': "Income supporting documents relevant to your household",
+      'te': "మీ కుటుంబానికి సంబంధించిన ఆదాయ ఆధార పత్రాలు"
+    },
+    {
+      'en': "Community-related supporting record, if applying for a community certificate",
+      'te': "కుల / సమాజ ధృవీకరణ పత్రం కోసం దరఖాస్తు చేస్తే సంబంధిత ఆధార పత్రం"
+    }
+  ],
+  'meeseva-adangal': [
+    {
+      'en': "Survey number and village details",
+      'te': "సర్వే నంబర్ మరియు గ్రామ వివరాలు"
+    },
+    {
+      'en': "Existing land record, pattadar passbook or title document copy, if available",
+      'te': "ఉంటే పాత భూ రికార్డు, పట్టాదారు పాస్‌బుక్ లేదా హక్కు పత్రం కాపీ"
+    },
+    {
+      'en': "Previous application or record reference, if available",
+      'te': "ఉంటే పాత దరఖాస్తు లేదా రికార్డు రిఫరెన్స్"
+    }
+  ],
+  'meeseva-ration': [
+    {
+      'en': "Existing ration card copy or card details",
+      'te': "ప్రస్తుత రేషన్ కార్డు కాపీ లేదా కార్డు వివరాలు"
+    },
+    {
+      'en': "Details of the correction requested",
+      'te': "చేయించాల్సిన సవరణ వివరాలు"
+    },
+    {
+      'en': "Supporting proof for the requested change",
+      'te': "కోరిన మార్పుకు సంబంధించిన ఆధార పత్రం"
+    }
+  ],
+  'meeseva-pension': [
+    {
+      'en': "Pension ID or application acknowledgement, if available",
+      'te': "ఉంటే పెన్షన్ ఐడి లేదా దరఖాస్తు రసీదు"
+    },
+    {
+      'en': "Previous enquiry or grievance reference, if available",
+      'te': "ఉంటే గత విచారణ లేదా ఫిర్యాదు రిఫరెన్స్"
+    },
+    {
+      'en': "Recent payment record only if the enquiry concerns a missing payment",
+      'te': "చెల్లింపు రాకపోవడం గురించి విచారణైతే మాత్రమే ఇటీవలి చెల్లింపు రికార్డు"
+    }
+  ],
+  'meeseva-bill': [
+    {
+      'en': "Latest utility bill or consumer/service number",
+      'te': "తాజా యుటిలిటీ బిల్లు లేదా వినియోగదారు / సర్వీస్ నంబర్"
+    },
+    {
+      'en': "Payment method accepted by the counter",
+      'te': "కౌంటర్ ఆమోదించే చెల్లింపు విధానం"
+    }
+  ],
+  'pan-house-tax': [
+    {
+      'en': "House number or property assessment number",
+      'te': "ఇంటి నంబర్ లేదా ఆస్తి అసెస్‌మెంట్ నంబర్"
+    },
+    {
+      'en': "Previous tax receipt, if available",
+      'te': "ఉంటే గత పన్ను రసీదు"
+    },
+    {
+      'en': "Payment method accepted by the office",
+      'te': "కార్యాలయం ఆమోదించే చెల్లింపు విధానం"
+    }
+  ],
+  'pan-water': [
+    {
+      'en': "Completed water connection application",
+      'te': "పూర్తి చేసిన నీటి కనెక్షన్ దరఖాస్తు"
+    },
+    {
+      'en': "Property ownership or occupancy proof, as requested",
+      'te': "కోరినట్లయితే ఆస్తి యాజమాన్య లేదా నివాస ఆధారం"
+    },
+    {
+      'en': "Site address and location details",
+      'te': "స్థల చిరునామా మరియు ప్రదేశ వివరాలు"
+    }
+  ],
+  'pan-streetlight': [
+    {
+      'en': "Street name and nearby landmark",
+      'te': "వీధి పేరు మరియు సమీప గుర్తింపు స్థలం"
+    },
+    {
+      'en': "Electric pole number, if visible",
+      'te': "కనిపిస్తే విద్యుత్ స్తంభం నంబర్"
+    },
+    {
+      'en': "Photo of the issue, if available (optional)",
+      'te': "ఉంటే సమస్యకు సంబంధించిన ఫోటో (ఐచ్ఛికం)"
+    }
+  ],
+  'pan-sanitation': [
+    {
+      'en': "House address and nearby landmark",
+      'te': "ఇంటి చిరునామా మరియు సమీప గుర్తింపు స్థలం"
+    },
+    {
+      'en': "Brief description of the sanitation issue",
+      'te': "పారిశుధ్య సమస్యకు సంబంధించిన సంక్షిప్త వివరణ"
+    },
+    {
+      'en': "Earlier complaint reference, if available",
+      'te': "ఉంటే గత ఫిర్యాదు రిఫరెన్స్"
+    }
+  ],
+  'pan-nrega': [
+    {
+      'en': "MGNREGS job card, if available",
+      'te': "ఉంటే మనరేగా జాబ్ కార్డు"
+    },
+    {
+      'en': "Registration or application acknowledgement",
+      'te': "నమోదు లేదా దరఖాస్తు రసీదు"
+    },
+    {
+      'en': "Earlier enquiry reference, if available",
+      'te': "ఉంటే గత విచారణ రిఫరెన్స్"
+    }
+  ],
+  'mun-property-tax': [
+    {
+      'en': "Property assessment number or door number",
+      'te': "ఆస్తి అసెస్‌మెంట్ నంబర్ లేదా ఇంటి నంబర్"
+    },
+    {
+      'en': "Latest property tax receipt, if available",
+      'te': "ఉంటే తాజా ఆస్తి పన్ను రసీదు"
+    },
+    {
+      'en': "Payment method accepted by the counter",
+      'te': "కౌంటర్ ఆమోదించే చెల్లింపు విధానం"
+    }
+  ],
+  'mun-trade': [
+    {
+      'en': "Completed trade licence application",
+      'te': "పూర్తి చేసిన ట్రేడ్ లైసెన్స్ దరఖాస్తు"
+    },
+    {
+      'en': "Business and premises address details",
+      'te': "వ్యాపారం మరియు ప్రాంగణ చిరునామా వివరాలు"
+    },
+    {
+      'en': "Premises ownership or rental proof, as requested",
+      'te': "కోరినట్లయితే ప్రాంగణ యాజమాన్య లేదా అద్దె ఆధారం"
+    },
+    {
+      'en': "Other NOCs or permissions, if applicable to the business",
+      'te': "వ్యాపారానికి వర్తిస్తే ఇతర అనుమతులు లేదా NOCలు"
+    }
+  ],
+  'mun-birth-reg': [
+    {
+      'en': "Hospital or other event record, if available",
+      'te': "ఉంటే ఆసుపత్రి లేదా ఇతర సంఘటన రికార్డు"
+    },
+    {
+      'en': "Date and place of birth or death",
+      'te': "జననం లేదా మరణం జరిగిన తేదీ మరియు స్థలం"
+    },
+    {
+      'en': "Applicant relationship proof if applying on another person's behalf",
+      'te': "మరొకరి తరఫున దరఖాస్తు చేస్తే దరఖాస్తుదారుడి సంబంధానికి ఆధారం"
+    }
+  ],
+  'mun-waste': [
+    {
+      'en': "House address and nearby landmark",
+      'te': "ఇంటి చిరునామా మరియు సమీప గుర్తింపు స్థలం"
+    },
+    {
+      'en': "Type and location of the waste collection issue",
+      'te': "చెత్త సేకరణ సమస్య రకం మరియు ప్రదేశం"
+    },
+    {
+      'en': "Earlier complaint reference or photo, if available",
+      'te': "ఉంటే గత ఫిర్యాదు రిఫరెన్స్ లేదా ఫోటో"
+    }
+  ],
+  'mun-water-tanker': [
+    {
+      'en': "Service address and nearby landmark",
+      'te': "సేవ అందించాల్సిన చిరునామా మరియు సమీప గుర్తింపు స్థలం"
+    },
+    {
+      'en': "Requested date and brief reason for the request",
+      'te': "కోరిన తేదీ మరియు అభ్యర్థనకు సంక్షిప్త కారణం"
+    },
+    {
+      'en': "Earlier request reference, if available",
+      'te': "ఉంటే గత అభ్యర్థన రిఫరెన్స్"
+    }
+  ],
+  'oth-pension': [
+    {
+      'en': "Completed pension application or acknowledgement",
+      'te': "పూర్తి చేసిన పెన్షన్ దరఖాస్తు లేదా రసీదు"
+    },
+    {
+      'en': "Age and residence supporting documents, as required by the scheme",
+      'te': "పథకం ప్రకారం అవసరమైన వయస్సు మరియు నివాస ఆధార పత్రాలు"
+    },
+    {
+      'en': "Income or eligibility documents required by the applicable scheme",
+      'te': "వర్తించే పథకం కోరే ఆదాయ లేదా అర్హత పత్రాలు"
+    },
+    {
+      'en': "Bank details only if the office asks for them in person",
+      'te': "కార్యాలయం ప్రత్యక్షంగా కోరినప్పుడు మాత్రమే బ్యాంకు వివరాలు"
+    }
+  ],
+  'oth-scholarship': [
+    {
+      'en': "Student application or registration acknowledgement",
+      'te': "విద్యార్థి దరఖాస్తు లేదా రిజిస్ట్రేషన్ రసీదు"
+    },
+    {
+      'en': "Current institution ID or enrolment proof",
+      'te': "ప్రస్తుత విద్యాసంస్థ ఐడి లేదా ప్రవేశ ఆధారం"
+    },
+    {
+      'en': "Latest marks memo or academic record",
+      'te': "తాజా మార్కుల మెమో లేదా విద్యా రికార్డు"
+    },
+    {
+      'en': "Income or community certificate only when required by the scheme",
+      'te': "పథకం కోరినప్పుడు మాత్రమే ఆదాయ లేదా కుల ధృవీకరణ పత్రం"
+    }
+  ],
+  'oth-voter': [
+    {
+      'en': "Existing voter ID card, if available",
+      'te': "ఉంటే ప్రస్తుత ఓటరు ఐడి కార్డు"
+    },
+    {
+      'en': "Details of the correction requested",
+      'te': "చేయించాల్సిన సవరణ వివరాలు"
+    },
+    {
+      'en': "Supporting address, age or name proof relevant to the correction",
+      'te': "సవరణకు సంబంధించిన చిరునామా, వయస్సు లేదా పేరు ఆధార పత్రం"
+    }
+  ],
+  'oth-land-dispute': [
+    {
+      'en': "Survey number, village and land location details",
+      'te': "సర్వే నంబర్, గ్రామం మరియు భూమి ప్రదేశ వివరాలు"
+    },
+    {
+      'en': "Copies of available land records or title documents",
+      'te': "అందుబాటులో ఉన్న భూ రికార్డులు లేదా హక్కు పత్రాల కాపీలు"
+    },
+    {
+      'en': "Earlier petition, notice or case reference, if available",
+      'te': "ఉంటే గత వినతి, నోటీసు లేదా కేసు రిఫరెన్స్"
+    }
+  ],
+  'oth-electricity': [
+    {
+      'en': "Latest electricity bill or service connection reference",
+      'te': "తాజా విద్యుత్ బిల్లు లేదా సర్వీస్ కనెక్షన్ రిఫరెన్స్"
+    },
+    {
+      'en': "Service address and issue details",
+      'te': "సర్వీస్ చిరునామా మరియు సమస్య వివరాలు"
+    },
+    {
+      'en': "For a new connection, premises proof and any documents requested by the utility",
+      'te': "కొత్త కనెక్షన్ కోసం ప్రాంగణ ఆధారం మరియు విద్యుత్ సంస్థ కోరిన పత్రాలు"
+    }
+  ]
+};
+
   var RULES = {
     slotMinutes: 30,
     slotsPerService: 4,        // max appointments per office + date + slot
@@ -146,6 +456,7 @@
     CHANNELS: CHANNELS,
     OFFICES: OFFICES,
     SERVICES: SERVICES,
+    REQUIRED_DOCUMENTS: REQUIRED_DOCUMENTS,
     RULES: RULES
   };
 });
