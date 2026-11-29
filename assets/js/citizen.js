@@ -146,6 +146,21 @@
       var stillThere = list.some(function (s) { return s.id === prev; });
       if (stillThere) { els.service.value = prev; }
     }
+    renderRequiredDocuments();
+  }
+
+  function renderRequiredDocuments() {
+    var box = U.byId('required-documents');
+    var list = U.byId('required-documents-list');
+    if (!box || !list) { return; }
+    var serviceId = formEls().service.value;
+    var requirements = CFG.REQUIRED_DOCUMENTS[serviceId] || [];
+    list.innerHTML = requirements.map(function (item) {
+      return '<li>' + U.esc(item[lang] || item.en || '') + '</li>';
+    }).join('');
+    if (!requirements.length) {
+      list.innerHTML = '<li>' + U.esc(I.t('req_docs_empty', lang)) + '</li>';
+    }
   }
 
   function slotUsage(officeId, date) {
@@ -410,7 +425,10 @@
       renderSlots();
       clearErrors();
     });
-    els.service.addEventListener('change', clearErrors);
+    els.service.addEventListener('change', function () {
+      clearErrors();
+      renderRequiredDocuments();
+    });
     els.date.addEventListener('change', function () {
       selectedSlot = null;
       renderSlots();
@@ -557,6 +575,7 @@
     renderStats();
     renderOffices();
     renderSlots();
+    renderRequiredDocuments();
     renderMine();
   }
 
