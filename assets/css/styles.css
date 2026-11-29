@@ -427,3 +427,20 @@ ol.steps li { margin-bottom: 6px; }
   body.print-slip #confirmation { box-shadow: none; border: 2px solid #333; }
   body.print-slip .token-box { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+
+/* ------------------------------------------------ service document guidance */
+.document-guidance {
+  grid-column: 1 / -1;
+  border: 1px solid var(--blue-100);
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #f7fbff, #f1fbfa);
+  padding: 16px;
+}
+.document-guidance-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.document-guidance-head h3 { margin: 0 0 4px; color: var(--blue-800); font-size: 1rem; }
+.document-guidance-head p { margin: 0; font-size: .86rem; }
+.document-guidance-icon { font-size: 1.5rem; }
+.document-list { display: grid; gap: 7px; margin: 12px 0; padding-left: 22px; }
+.document-list li { padding-left: 3px; line-height: 1.45; }
+.document-guidance-note { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--blue-100); color: var(--muted); font-size: .78rem; line-height: 1.5; }
